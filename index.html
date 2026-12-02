@@ -971,36 +971,6 @@ function setupV(){
   copyText(out).then(function(){flash("s4m","コピーしました。公開先に貼り付けてください")},function(){var t=document.getElementById("s4t");t.style.display="block";t.value=out;t.focus();t.select();flash("s4m","自動コピーできませんでした。下の欄を全選択してコピーしてください",1)})}}
 function authV(mode){
  mode=mode||S.am||"in";S.am=mode;
-if(mode==="otp"){
- var oh='<div class="card"><h2>確認コードを入力</h2><p class="mu">'+esc(S.ae||"")+' に、確認コードのメールを送りました。メールに書かれた数字のコードを入れてください。届くまで1分ほどかかることがあります。迷惑メールフォルダも見てください。</p><input id="oc" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="確認コード" style="letter-spacing:.3em;text-align:center"><div id="cap" style="margin:10px 0 0"></div><button id="ogo">確認する</button><div id="am" class="mu" style="margin-top:8px"></div><div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px"><button class="s" id="ore">コードを再送する</button><button class="s" data-m="in">ログインへ戻る</button></div></div>';
- $("#app").innerHTML=oh;var onv=$("#nav");if(onv)onv.hidden=true;capInit();
- var orun=false;
- function osay(t,bad){var m=$("#am");if(m){m.textContent=t;m.className=bad?"dn":"mu"}}
- Array.prototype.forEach.call(document.querySelectorAll("[data-m]"),function(b){b.onclick=function(){authV(b.getAttribute("data-m"))}});
- async function overify(){
-  if(orun)return;
-  var tk=(($("#oc")||{}).value||"").replace(/\s/g,"");
-  if(!/^\d{6,10}$/.test(tk)){osay("メールに書かれた数字のコードを入れてください",1);return}
-  orun=true;osay("確認しています…");
-  try{
-   var r=await SB.auth.verifyOtp({email:S.ae,token:tk,type:"signup"});
-   if(r.error)throw r.error;
-   if(!r.data||!r.data.session)throw new Error("session");
-   await start(r.data.session);return
-  }catch(e){var t=(e&&e.message)||"";
-   osay(/expired|invalid/i.test(t)?"コードが違うか、期限が切れています。「コードを再送する」を押してください":/rate limit|too many/i.test(t)?"短時間に操作が多すぎます。しばらく待ってからもう一度試してください":"確認できませんでした。通信を確認して、もう一度試してください",1)}
-  orun=false}
- if(S.otpnote){osay(S.otpnote);S.otpnote=""}
- $("#ogo").onclick=overify;
- $("#oc").onkeydown=function(ev){if(ev.key==="Enter")overify()};
- $("#ore").onclick=async function(){
-  var b=this;
-  if(capOn()&&!capTok()){osay("「私はロボットではありません」の確認を済ませてください",1);return}
-  b.disabled=true;
-  try{var r=await SB.auth.resend({type:"signup",email:S.ae,options:{captchaToken:capTok()||undefined}});if(r.error)throw r.error;osay("コードを再送しました。あたらしいメールのコードを入れてください")}
-  catch(e){osay(/rate limit|too many|seconds/i.test((e&&e.message)||"")?"再送は少し待ってからにしてください(1分ほど)":"再送できませんでした",1)}
-  capReset();setTimeout(function(){b.disabled=false},30000)};
- return}
  var up=mode==="up",rs=mode==="reset",np=mode==="newpw";
  var ttl=np?"新しいパスワード":rs?"パスワードの再設定":up?"アカウント登録":"ログイン";
  var h='<div class="card"><h2>'+ttl+'</h2>';
@@ -1045,10 +1015,10 @@ if(mode==="otp"){
    if(mode==="in"){var r=await SB.auth.signInWithPassword({email:em,password:pw,options:{captchaToken:ct}});if(r.error)throw r.error;await start(r.data.session)}
    else if(up){var r2=await SB.auth.signUp({email:em,password:pw,options:{captchaToken:ct}});if(r2.error)throw r2.error;
     if(r2.data&&r2.data.session)await start(r2.data.session);
-    else{authV("otp");return}}
+    else say("確認メールを送りました。メールのリンクを開いてから、ログインしてください。")}
    else if(rs){var r3=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname,captchaToken:ct});if(r3.error)throw r3.error;say("再設定のメールを送りました。届いたリンクから、新しいパスワードを決めてください。")}
    else{var r4=await SB.auth.updateUser({password:pw});if(r4.error)throw r4.error;S.rec=0;var g=await SB.auth.getSession();await start(g.data.session)}
-  }catch(e){if(mode==="in"&&/email not confirmed/i.test((e&&e.message)||"")){S.otpnote="メールの確認が終わっていないアカウントです。メールのコードを入れるか、「コードを再送する」を押してください";authV("otp");return}say(vErr(e),1)}
+  }catch(e){say(vErr(e),1)}
   capReset();run=false;go.disabled=false}
  go.onclick=submit;
  Array.prototype.forEach.call(document.querySelectorAll("#app input"),function(i){i.onkeydown=function(ev){if(ev.key==="Enter")submit()}})}
