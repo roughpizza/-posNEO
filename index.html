@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8">
+<html lang="ja"><head><meta charset="utf-8"><meta property="og:type" content="website"><meta property="og:site_name" content="東進学力POS NEO"><meta property="og:title" content="東進学力POS NEO｜記録が、強さになる。"><meta property="og:description" content="向上得点を記録して、称号を集めて、みんなでボスを倒そう。非公式ファンサイト(東進とは無関係)"><meta property="og:url" content="https://roughpizza.github.io/-posNEO/"><meta property="og:image" content="https://roughpizza.github.io/-posNEO/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="東進学力POS NEO｜記録が、強さになる。"><meta name="twitter:description" content="向上得点を記録して、称号を集めて、みんなでボスを倒そう。非公式ファンサイト"><meta name="twitter:image" content="https://roughpizza.github.io/-posNEO/og.jpg"><meta name="description" content="向上得点を記録して、称号を集めて、みんなでボスを倒そう。非公式ファンサイト(東進とは無関係)"><meta name="theme-color" content="#070d0b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>東進学力POS NEO(非公式ファンサイト)</title>
 <meta name="robots" content="noindex">
@@ -241,7 +241,7 @@ details.more[open]>summary .o{display:none}details.more:not([open])>summary .c{d
 .boss img,.boss svg{display:block;width:min(300px,80vw);height:auto;image-rendering:pixelated}.boss svg{width:min(240px,66vw)}
 .demo select{width:100%}
 .btag{display:inline-block;font-size:11px;color:#ffd24a;border:1px solid #ffd24a66;border-radius:99px;padding:2px 8px;margin-bottom:8px}
-</style></head><body><main>
+.gdcard h2{display:flex;justify-content:space-between;align-items:baseline}.gdbar{height:6px;background:var(--bd,#25332c);border-radius:3px;overflow:hidden;margin:6px 0 4px}.gdbar i{display:block;height:100%;background:var(--g,#22e08f)}.gdr{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd,#25332c)}.gdc{flex:none;width:22px;height:22px;border:2px solid var(--bd,#4a5d54);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}.gdd .gdc{background:var(--g,#22e08f);border-color:var(--g,#22e08f);color:#04110a}.gdd .gdt{opacity:.55}.gdt{flex:1;min-width:0}.gdt .mu{font-size:12px}.gdpin{position:absolute;top:4px;right:calc(50% - 22px);width:9px;height:9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 2px var(--bg,#0d1411);pointer-events:none}[data-a=tab]{position:relative}.gdtag{margin-left:8px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;background:#ff4d5e;color:#fff;letter-spacing:0;vertical-align:middle}</style></head><body><main>
 <div class="top"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0"><div class="logo">POS<span>NEO</span></div><span id="who"></span></div><span class="tag">非公式ファンサイト・東進とは無関係</span></div>
 <div id="app"><p class="mu">読み込み中…</p></div>
 </main><div id="fb" style="position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:9;background:#3a1219;border:1px solid #ff6b7a;color:#ffd5da;border-radius:10px;padding:10px 12px;font-size:13px" hidden=""></div>
@@ -396,7 +396,7 @@ function rivalTableV(){var ids=mem(),ws=wst(new Date()),tk=dk(new Date());if(ids
  return'<div class="card"><h2>RIVAL 向上得点</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="mu" style="text-align:right"><th style="text-align:left;font-weight:500">ライバル</th><th style="font-weight:500;padding:4px 8px">今日</th><th style="font-weight:500;padding:4px 8px">今週</th><th style="font-weight:500">自分との差</th></tr>'+
  rows.map(function(r){var me2=r.i===S.uid,df=tot-r.wk;return'<tr style="border-top:1px solid var(--bd);text-align:right;'+(me2?'background:rgba(34,224,143,.08)':'')+'"><td style="text-align:left;padding:7px 0">'+plate(r.i)+(S.admin&&r.pr?' <button class="s" data-a="proof" data-v="'+r.i+'|'+tk+'">📷</button>':'')+'</td><td style="padding:0 8px;font-family:ui-monospace,monospace">'+(r.td==null?'--':f2(r.td))+'</td><td style="padding:0 8px;font-family:ui-monospace,monospace"><b>'+f2(r.wk)+'</b></td><td class="'+(me2?'mu':df>=0?'up':'dn')+'" style="font-family:ui-monospace,monospace">'+(me2?'—':(df>=0?'+':'')+f2(df))+'</td></tr>'}).join("")+'</table></div><div class="mu" style="margin-top:6px">'+esc(me().gr)+' グループ#'+G()[S.uid].n+'('+ids.length+'人 / 最大20人)・毎週月曜にグループが組み替わります。差は今週の合計で、+はあなたがリードです</div></div>'}
 function homeV(){var m=me(),D=days(S.uid),tk=dk(new Date()),t=D[tk],ws=wst(new Date());
- var h='<div class="card"><h2>TODAY</h2><div class="big">'+(t?f2(t.pts):"--.--")+'<span class="mu" style="font-size:14px"> 点</span></div>'+
+ var h=guideV()+'<div class="card"><h2>TODAY</h2><div class="big">'+(t?f2(t.pts):"--.--")+'<span class="mu" style="font-size:14px"> 点</span></div>'+
  (t?'<div class="mu">'+esc(t.period||"")+' ・ 更新 '+esc(t.upd)+' ・ 登録'+t.n+'回'+(t.d!=null?' ・ 前回比 <b class="'+(t.d>=0?"up":"dn")+'">'+(t.d>=0?"+":"")+f2(t.d)+'点</b>':"")+'</div>':'<div class="mu">今日はまだ登録していません</div>')+
  '<div style="margin-top:8px" class="mu">今週の合計 <b style="color:var(--tx)">'+f2(wtot(S.uid,ws))+'点</b> ・ 所持コイン <b style="color:var(--tx)">'+coins().toLocaleString()+'</b> ・ 連続ログイン <b style="color:var(--tx)">'+streakD()+'日</b></div></div>'+
  rankV()+'<div class="card"><h2>REGISTER 今日の向上得点</h2><p class="mu">POSホーム画面のスクショを選ぶと、画像から数字を自動で読み取ります(読み取りは端末の中で行われ、画像は外部の読み取りサービスには送られません)。読み取れた数字から今日の向上得点を選ぶか、直接入力してください。同じ日なら何度でも登録でき、最新の得点で上書きされます。前日までの記録は修正できません(間違えたときは問合せから「点数の修正依頼」を送ってください)。写真は証拠として保存され、本人と管理者だけが見られます。</p><input id="pt" type="number" inputmode="decimal" step="0.01" min="0" max="500" placeholder="本日の向上得点(例 12.34)" value="'+esc(S.pt||"")+'">'+
@@ -499,13 +499,14 @@ function customV(){var m=me(),g=m.g;if(!g)return'<div class="card"><p class="mu"
  '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">'+L.map(function(x){var o=own(x),on=m.title==="custom"&&g.eq[sd]===x.w;return'<button class="cp" '+(o?'data-a="cset" data-v="'+x.id+'"':'disabled')+' style="border-color:'+(on?RC[x.r]:"var(--bd)")+';color:'+(o?RC[x.r]:"#4d6358")+'">'+(o?esc(x.w):'🔒 ■■■■')+'<div style="font-size:9px;color:#4d6358">'+x.r+'</div></button>'}).join("")+'</div></div>'}
 function titleTab(){return(isGr(S.uid)?shikoCard():'')+'<div class="chips"><span class="chip'+(S.ts!=="c"?" on":"")+'" data-a="ts" data-v="a">実績称号</span><span class="chip'+(S.ts==="c"?" on":"")+'" data-a="ts" data-v="c">カスタム称号</span></div>'+(S.ts==="c"?customV():titleV2())}
 var SEA="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="120" viewBox="0 0 64 120"><g fill="#fff"><circle cx="8" cy="6" r="1.6"/><circle cx="30" cy="14" r="1.2"/><circle cx="52" cy="8" r="1.8"/><circle cx="18" cy="24" r="1"/><circle cx="44" cy="25" r="1.5"/></g><path d="M58 16v6M55 19h6" stroke="#fff" stroke-width=".9"/><g transform="translate(14 41) rotate(20)"><polygon points="0,-4 1.2,-1.5 3.8,-2.4 2.6,0 4.2,1.6 1.2,1.4 0,4 -1.2,1.4 -4.2,1.6 -2.6,0 -3.8,-2.4 -1.2,-1.5" fill="#f59e0b"/></g><g transform="translate(40 52) rotate(-25)"><polygon points="0,-4 1.2,-1.5 3.8,-2.4 2.6,0 4.2,1.6 1.2,1.4 0,4 -1.2,1.4 -4.2,1.6 -2.6,0 -3.8,-2.4 -1.2,-1.5" fill="#b91c1c"/></g><g transform="translate(56 38) rotate(55)"><polygon points="0,-4 1.2,-1.5 3.8,-2.4 2.6,0 4.2,1.6 1.2,1.4 0,4 -1.2,1.4 -4.2,1.6 -2.6,0 -3.8,-2.4 -1.2,-1.5" fill="#ea580c"/></g><g fill="#fde047"><circle cx="10" cy="68" r="1.8"/><circle cx="34" cy="80" r="2.2"/><circle cx="54" cy="70" r="1.6"/></g><path d="M22 69v6M19 72h6M46 82v6M43 85h6" stroke="#fff" stroke-width=".9"/><ellipse cx="12" cy="98" rx="3.2" ry="2" fill="#fbcfe8" transform="rotate(35 12 98)"/><ellipse cx="36" cy="110" rx="3" ry="1.9" fill="#fff1f2" transform="rotate(-30 36 110)"/><ellipse cx="54" cy="100" rx="3" ry="1.9" fill="#f472b6" transform="rotate(20 54 100)"/></svg>');
-[[7,"七日の継続者","background:linear-gradient(90deg,#14532d,#22c55e)"],[30,"三十日の習慣者","background:linear-gradient(90deg,#065f46,#2dd4bf)"],[100,"百日の不退転","background:linear-gradient(90deg,#1e3a8a,#38bdf8)"],[365,"一年の守護者","background:url("+SEA+") 0 -90px/64px 120px repeat,linear-gradient(180deg,#e2e8f0 0px,#dc2626 30px,#0ea5e9 60px,#f9a8d4 90px,#e2e8f0 120px) 0 -90px/100% 120px repeat-y;color:#0b2540;text-shadow:0 1px 2px rgba(255,255,255,.8);box-shadow:0 0 14px rgba(125,211,252,.7);animation:seasonloop 16s linear infinite"]].forEach(function(x){TT.push(["k"+x[0],x[1],"連続ログイン"+x[0]+"日で解放"+(x[0]===365?"（春→夏→秋→冬が循環し、季節の粒が降る背景）":""),x[2],"ログイン"])});
+[[7,"七日の継続者","background:linear-gradient(90deg,#14532d,#22c55e)"],[30,"三十日の習慣者","background:linear-gradient(90deg,#065f46,#2dd4bf)"],[100,"百日の不退転","background:linear-gradient(90deg,#1e3a8a,#38bdf8)"],[365,"一年の守護者","background:url('"+SEA+"') 0 -90px/64px 120px repeat,linear-gradient(180deg,#e2e8f0 0px,#dc2626 30px,#0ea5e9 60px,#f9a8d4 90px,#e2e8f0 120px) 0 -90px/100% 120px repeat-y;color:#0b2540;text-shadow:0 1px 2px rgba(255,255,255,.8);box-shadow:0 0 14px rgba(125,211,252,.7);animation:seasonloop 16s linear infinite"]].forEach(function(x){TT.push(["k"+x[0],x[1],"連続ログイン"+x[0]+"日で解放"+(x[0]===365?"（春→夏→秋→冬が循環し、季節の粒が降る背景）":""),x[2],"ログイン"])});
 var CN1="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="56" height="28" viewBox="0 0 56 28"><g stroke="#b45309" stroke-width="1"><circle cx="14" cy="8" r="6" fill="#fde047"/><circle cx="42" cy="21" r="5" fill="#fbbf24"/></g><g fill="none" stroke="#f59e0b" stroke-width=".8"><circle cx="14" cy="8" r="3.6"/><circle cx="42" cy="21" r="3"/></g><path d="M10.5 5.5a4.5 4.5 0 0 1 3-2" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>'),CN2="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="36" height="20" viewBox="0 0 36 20"><circle cx="8" cy="5" r="3" fill="#fef08a" stroke="#d97706" stroke-width=".8"/><circle cx="26" cy="14" r="2.5" fill="#fde047" stroke="#d97706" stroke-width=".8"/><path d="M30 3v4M28 5h4" stroke="#fff" stroke-width=".9"/></svg>');
 TT.push(["fshop","金庫を空にせし者","ショップで10,000コインで購入（動く背景）","background:url("+CN1+") 0 0/56px 28px repeat,url("+CN2+") 0 0/36px 20px repeat,radial-gradient(circle at 30% 30%,#fef08a 0%,#f59e0b 50%,#92400e 100%),linear-gradient(135deg,#b45309,#f59e0b,#fef08a,#f59e0b,#b45309) 0 0/300% 300%;color:#1c1000;text-shadow:0 1px 2px rgba(255,255,255,.7);box-shadow:0 0 18px rgba(245,158,11,.8);animation:coinfall 2.4s linear infinite,glw 2s ease-in-out infinite","ショップ"]);
 function contactV(){var h='<div class="card"><h2>CONTACT お問い合わせ</h2><p class="mu">不具合・要望・講座データの間違いなどを送れます。メールアドレスや本名は書かないでください。個別の返信はできない場合があります。</p><select id="cc"><option>不具合</option><option>要望</option><option>講座データの間違い</option><option>点数の修正依頼</option><option>その他</option></select><textarea id="ct" rows="5" maxlength="500" placeholder="内容(500文字まで)"></textarea><button data-a="send">送信する</button><div id="cmsg" style="margin-top:8px;font-size:13px"></div></div>';
  h+=chgV();
  if(S.admin){var l=(S.ct||[]).slice().sort(function(a,b){return b.at-a.at});
   h+='<div class="card"><h2>INBOX(管理者のみ)</h2>'+(l.length?l.map(function(c){return'<div class="row" style="align-items:flex-start"><span style="min-width:0;overflow-wrap:anywhere"><span class="chip on">'+esc(c.cat)+'</span> <span class="mu">'+new Date(c.at).toLocaleString("ja-JP")+'</span><div style="margin:4px 0">'+esc(c.text)+'</div>'+plate(c.uid)+'</span><button class="ab d dg" data-a="cdel" data-v="'+esc(c.id)+'">削除</button></div>'}).join(""):'<p class="mu">まだ届いていません</p>')+'</div>'}
+ h+=gdShareCard();
  h+='<div class="card"><h2>プライバシーポリシー</h2><p class="mu">集める情報、見える範囲、写真の扱い、削除のしかたをまとめています。</p><button class="s" data-pp>読む</button></div>';
  h+=delV();
  h+='<div class="fine">サービスのご利用に関するご案内平素より「東進学力POS NEO」をご活用いただき、誠にありがとうございます。本プラットフォームは、日々の学習におけるモチベーションの向上や、目標達成に向けたスムーズな記録管理をサポートすることを目的とし、管理者による自主的な取り組みおよび温かい善意のもとで大切に運営されております。すべてのユーザーの皆さまにより快適で安定したデジタル環境をご提供できるよう、日々細心の注意を払いながらシステムの維持やブラッシュアップに努めておりますが、安心してお使いいただくための基本的な前提として、いくつか大切な事項をご共有させていただいております。そもそもインターネット上のサービスやブラウザベースのアプリケーションという性質上、予期せぬ通信環境の乱れや、ブラウザの突然の仕様変更、あるいはサーバー側での突発的な不具合が発生する可能性を完全にゼロにすることは構造上どうしても困難でございます。万が一、日々の大切な記録の反映やデータの保存において想定外の状態が生じてしまった場合におきましても、手厚い個別の補償対応や失われたデータの完全な復旧などは原則としておこなっておりませんので、念のため大切な記録や数値データにつきましてはご自身でもこまめにスクリーンショットを撮るなどしてご留意をいただけますとより安心してお使いいただけるかと思います。また、より使いやすく魅力的なプラットフォームへと成長させていく過程において、予告なしにデザインの微調整や機能の追加・変更、あるいは一時的なシステムメンテナンス等を行う場合がございます。それに伴って一時的に画面の表示が切り替わったり、使い勝手が変わったりすることもございますが、これらはすべてサービス全体をより良くするための前向きなアップデートとして捉えていただき、どうか温かい目で見守りつつご理解いただけますと幸いです。本プラットフォーム内で展開される各種の機能やコンテンツ、称号システムや特別な特典等のご利用につきましても、基本的にはお一人おひとりの主体的な楽しみ方や自主的なご活用に委ねられておりますので、過度な期待やシステムへの依存をせず、それぞれのペースで楽しく柔軟にご活用いただくためのツールとしてお気軽にお楽しみください。ご利用いただくすべての皆さまの善意とご協力によってこの環境は成り立っており、管理者側の一方的な責任や過剰な義務を負うものではなく、あくまで利用者ご自身の自己責任と自主的な楽しみの一環として自由にご利用いただくものとして公開されております。万が一、当サイトの利用に関連して利用者間あるいは利用者と第三者の間で何らかのトラブルや意見の相違が生じた場合におきましても、当方は一切の仲裁や責任を負いかねますのであらかじめご了承ください。最後になりますが、当サイトが皆さまの毎日の辛い受験勉強や日々の学習をほんの少しでも明るく彩る頼もしい相棒となれれば、これ以上の喜びはございません。心地よいアットホームな環境とスムーズな運営を維持していくためにも、引き続き皆さまのご理解とご協力を心よりお願い申し上げます。</div>';
@@ -530,7 +531,7 @@ function render(){if(S.tab==="rival"&&typeof RAID!=="undefined"&&RAID.busy())ret
  if(isBan(S.uid)&&!S.admin){nav.hidden=true;nav.innerHTML="";app.innerHTML=banV();return}
  if(!me()||!me().gr||me().base===undefined||S.tab==="login"){nav.hidden=true;app.innerHTML=loginV();return}
  nav.hidden=false;nav.innerHTML=[["home","ホーム"],["rival","バトル"],["rv","講座"],["gacha","ガチャ"],["title","称号"],["contact","問合せ"]].concat(S.admin?[["admin","管理"]]:[]).map(function(t){return'<button data-a="tab" data-v="'+t[0]+'" class="'+(S.tab===t[0]?"on":"")+'">'+t[1]+'</button>'}).join("");
- app.innerHTML=S.tab==="home"?homeV():S.tab==="rival"?battleV():S.tab==="rv"?rvV():S.tab==="gacha"?gachaTab():S.tab==="contact"?contactV():S.tab==="admin"&&S.admin?adminV():titleTab();if(S.tab==="admin"&&S.admin)setTimeout(autoClean,0);if(S.tab==="rival")RAID.bind()}
+ app.innerHTML=S.tab==="home"?homeV():S.tab==="rival"?battleV():S.tab==="rv"?rvV():S.tab==="gacha"?gachaTab():S.tab==="contact"?contactV():S.tab==="admin"&&S.admin?adminV():titleTab();if(S.tab==="admin"&&S.admin)setTimeout(autoClean,0);if(S.tab==="rival")RAID.bind();gdPins()}
 
 /* サーバー時刻補正: 端末の時計を変えても日付・時刻はサーバー基準 */
 var __TOFF=0;
@@ -628,6 +629,56 @@ async function lbClaim(){var m=me();if(!m||!m.g||!m.g.lb)return;var g=m.g,t=dk(n
  else{render();lbOpen();try{await saveMe()}catch(e){}}}
 var lbAuto=false;
 setInterval(function(){try{lbFab();if(!lbAuto&&lbReady()&&!S.gfx&&!(document.getElementById("pp")&&document.getElementById("pp").childNodes.length)){lbAuto=true;if(me().g.lb.c!==dk(new Date()))lbOpen()}}catch(e){}},800);
+
+/* はじめてガイド(ホームのチェックリスト)+共有ボタン */
+var GD_SITE=function(){return location.origin+location.pathname};
+var GD_STEPS=[
+ ["reg","今日の向上得点を登録する","POSのスクショを選んで、読み取った数字を登録します。",function(m){return Object.keys(days(S.uid)).length>0},"reg"],
+ ["lb","ログインボーナスを受け取る","右下の🎁ボタンから。連続ログインで報酬がよくなります。",function(m){return!!(m.g&&m.g.lb&&m.g.lb.c)},"lb"],
+ ["gacha","ガチャのタブを見る","コインで称号のパーツが引けます。点を登録するとコインが増えます。",function(m){return!!(m.gd&&m.gd.f&&m.gd.f.gacha)},"tab:gacha"],
+ ["title","称号のタブを見る","集めた称号を装備して、名前の横に出せます。ランクは累計の点で上がります。",function(m){return!!(m.gd&&m.gd.f&&m.gd.f.title)},"tab:title"],
+ ["battle","バトルのタブを見る","同じ学年のグループで点を競い、毎週ボスをみんなで倒します。",function(m){return!!(m.gd&&m.gd.f&&m.gd.f.rival)},"tab:rival"],
+ ["pp","プライバシーポリシーを読む","集める情報と写真の扱い(30日で自動削除)を確認できます。",function(m){return!!(m.gd&&m.gd.f&&m.gd.f.pp)},"pp"],
+ ["share","友だちに共有する","このサイトのリンクを、友だちに送ります。",function(m){return!!(m.gd&&m.gd.f&&m.gd.f.share)},"share"]
+];
+function gdMark(k){var m=me();if(!m||!S.uid)return;m.gd=m.gd||{f:{}};m.gd.f=m.gd.f||{};if(m.gd.f[k])return;var was=gdCount(m);m.gd.f[k]=1;try{saveMe()}catch(e){}if(S.tab==="home")render();if(gdCount(m)===GD_STEPS.length&&was<GD_STEPS.length){gdClose();gdToast("はじめてガイド、全部できました!")}else if(document.getElementById("gdp"))gdOpen();gdPins()}
+function gdCount(m){var n=0;GD_STEPS.forEach(function(s){if(s[3](m))n++});return n}
+function gdBody(m){var n=0,rows=GD_STEPS.map(function(s){var d=!!s[3](m);if(d)n++;
+  return'<div class="gdr'+(d?" gdd":"")+'"><span class="gdc">'+(d?"✓":"")+'</span><div class="gdt"><b>'+s[1]+'</b><div class="mu">'+s[2]+'</div></div>'+(d?"":'<button class="s" data-gd="'+s[4]+'">'+(s[4]==="share"?"共有":s[4]==="pp"?"読む":s[4]==="reg"?"登録へ":s[4]==="lb"?"開く":"見る")+'</button>')+'</div>'}).join("");
+ return'<h2>はじめてガイド <span class="mu" style="font-size:13px;font-weight:400">'+n+' / '+GD_STEPS.length+'</span></h2><div class="gdbar"><i style="width:'+(n/GD_STEPS.length*100)+'%"></i></div>'+rows}
+function gdReady(){var m=me();return!!(S.uid&&m&&S.tab!=="login"&&gdCount(m)<GD_STEPS.length)}
+function guideV(){return gdReady()?'<div class="card gdcard">'+gdBody(me())+'<p class="mu" style="font-size:12px;margin:8px 0 0">全部できるまで、開くたびにお知らせが出ます。</p></div>':""}
+function gdClose(){var p=document.getElementById("gdp");if(p)p.remove()}
+function gdOpen(){if(!gdReady())return;var p=document.getElementById("gdp");if(!p){p=document.createElement("div");p.id="gdp";p.style.cssText="position:fixed;inset:0;z-index:31;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px;overflow:auto";document.body.appendChild(p)}
+ p.innerHTML='<div class="card gdcard" style="max-width:420px;width:100%;margin:0">'+gdBody(me())+'<p class="mu" style="font-size:12px;margin:8px 0 10px">まだ終わっていない項目があります。ボタンから進めてください。</p><button class="s" data-gd="later">あとで(次に開くとまた出ます)</button></div>'}
+var gdAuto=false;
+setInterval(function(){try{if(gdAuto||!gdReady()||S.gfx)return;var m=me(),lbDone=(typeof lbAuto!=="undefined"&&lbAuto)||(m.g&&m.g.lb&&m.g.lb.c===dk(new Date()));if(!lbDone)return;
+ var pp=document.getElementById("pp");if((pp&&pp.childNodes.length)||document.getElementById("lbp")||document.getElementById("ppx"))return;gdAuto=true;gdOpen()}catch(e){}},1200);
+function gdShareCard(){return'<div class="card"><h2>友だちに共有</h2><p class="mu">このサイトのリンクを送ります。非公式のファンサイトです。</p><button class="s" data-gd="share">共有する</button></div>'}
+async function gdShare(){var url=GD_SITE(),tx="東進学力POS NEO(非公式ファンサイト)。向上得点を記録して、称号やバトルを楽しむサイトです。";
+ gdMark("share");
+ try{if(navigator.share){await navigator.share({title:"東進学力POS NEO",text:tx,url:url});return}}catch(e){if(e&&e.name==="AbortError")return}
+ var full=tx+"\n"+url,ok=false;
+ try{await navigator.clipboard.writeText(full);ok=true}catch(e){}
+ if(!ok){try{var t=document.createElement("textarea");t.value=full;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");document.body.removeChild(t)}catch(e){}}
+ gdToast(ok?"共有用の文章とリンクをコピーしました。LINEなどに貼り付けてください。":"コピーできませんでした。リンク: "+url)}
+function gdToast(t){var d=document.getElementById("gdt");if(!d){d=document.createElement("div");d.id="gdt";d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:min(92vw,420px);z-index:9998;background:#0b1a13;color:#d6f5e6;border:1px solid #22e08f;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.5;box-shadow:0 4px 18px rgba(0,0,0,.5)";document.body.appendChild(d)}
+ d.textContent=t;d.style.display="block";clearTimeout(d._t);d._t=setTimeout(function(){d.style.display="none"},3500)}
+document.addEventListener("click",function(e){var el=e.target&&e.target.closest?e.target.closest("[data-gd],[data-a=tab],[data-pp]"):null;if(!el)return;
+ if(el.hasAttribute("data-pp")){gdMark("pp");return}
+ if(el.getAttribute("data-a")==="tab"){var v=el.getAttribute("data-v");if(v==="gacha"||v==="title"||v==="rival")gdMark(v);return}
+ var a=el.getAttribute("data-gd"),m=me();if(!m)return;
+ if(a==="later"){gdClose()}
+ else if(a==="share")gdShare();
+ else if(a==="pp"){gdClose();if(typeof ppOpen==="function")ppOpen()}
+ else if(a==="lb"){gdClose();if(typeof lbOpen==="function")lbOpen()}
+ else if(a==="reg"){gdClose();var hs=[].slice.call(document.querySelectorAll("h2")).filter(function(h){return/REGISTER/.test(h.textContent)})[0];if(hs)hs.scrollIntoView({behavior:"smooth",block:"center"})}
+ else if(a.indexOf("tab:")===0){gdClose();S.tab=a.slice(4);S.hm="";gdMark(a.slice(4));render()}});
+/* 通知ピン: 下のタブバーと、該当する場所の見出しに出す */
+function gdPend(){var m=me(),o={};if(!m||!S.uid)return o;GD_STEPS.forEach(function(s){if(!s[3](m))o[s[0]]=1});return o}
+function gdPins(){try{var p=gdPend(),tabs={home:p.reg,gacha:p.gacha,title:p.title,rival:p.battle,contact:p.pp||p.share};
+ [].forEach.call(document.querySelectorAll("[data-a=tab]"),function(b){var old=b.querySelector(".gdpin");if(old)old.remove();if(tabs[b.getAttribute("data-v")]){var d=document.createElement("i");d.className="gdpin";b.appendChild(d)}});
+ [].forEach.call(document.querySelectorAll("h2"),function(h){if(h.querySelector(".gdtag"))return;var t=h.textContent,k=/REGISTER/.test(t)?"reg":/^プライバシーポリシー/.test(t)?"pp":/^友だちに共有/.test(t)?"share":"";if(k&&p[k]){var s=document.createElement("span");s.className="gdtag";s.textContent="ガイド";h.appendChild(s)}})}catch(e){}}
 
 /* ---------- ボット対策(Cloudflare Turnstile) ---------- */
 var CAPK=(window.POSNEO_CONFIG||{}).turnstile||"",CAPW=null,CAPT="";
